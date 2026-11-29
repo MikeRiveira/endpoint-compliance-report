@@ -1,0 +1,27 @@
+# Operating system support dates. Update this file as vendors publish new dates.
+# Windows client dates are for Home/Pro editions (Enterprise/Education get longer support).
+# "ends" is the last day of security updates.
+
+[windows]
+"7" = "2020-01-14"
+"8.1" = "2023-01-10"
+"10" = "2025-10-14"   # Extended Security Updates (ESU) can extend this; use --windows10-esu if you bought it
+
+[windows11]   # by feature update, matched from the version name or build number
+"21H2" = { build = 22000, ends = "2023-10-10" }
+"22H2" = { build = 22621, ends = "2024-10-08" }
+"23H2" = { build = 22631, ends = "2025-11-11" }
+"24H2" = { build = 26100, ends = "2026-10-13" }
+"25H2" = { build = 26200, ends = "2027-10-12" }
+
+[windows_server]
+"2008" = "2020-01-14"
+"2012" = "2023-10-10"
+"2016" = "2027-01-12"
+"2019" = "2029-01-09"
+"2022" = "2031-10-14"
+"2025" = "2034-10-10"
+
+[macos]
+# Apple patches roughly the three newest major versions. Raise this each fall.
+min_supported = 15

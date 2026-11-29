@@ -1,0 +1,5 @@
+Machine Name,Customer,OS,OS Version,Last Seen,Missing Updates,Last Patch Install,Antivirus,AV Status,Encrypted
+MK-SALES-01,Maple Kia,Windows 11 Professional,24H2,11/28/2026 8:02 AM,0,11/12/2026,Microsoft Defender,Up to date,Yes
+MK-SALES-02,Maple Kia,Windows 11 Professional,25H2,11/27/2026 4:45 PM,0,09/09/2026,Microsoft Defender,Up to date,Yes
+MK-KIOSK-01,Maple Kia,Windows 10 Pro,22H2,11/28/2026 7:30 AM,6,10/14/2025,None,,No
+MK-SVC-02,Maple Kia,Windows 11 Professional,25H2,11/28/2026 8:40 AM,0,11/12/2026,Microsoft Defender,Up to date,Yes

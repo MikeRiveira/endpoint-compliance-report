@@ -1,0 +1,4 @@
+Device name,OS,OS version,Last check-in,Encrypted,Primary user UPN,Compliance,Category
+DAG-MBP-07,macOS,15.7.2,2026-11-27T21:10:00Z,Yes,marketing@demoauto.test,Compliant,Corporate
+DAG-MBA-02,macOS,13.7.8,2026-11-26T14:00:00Z,Yes,gm.seaview@demoauto.test,Noncompliant,Seaview Ford
+DAG-MBP-11,macOS,26.1,2026-10-01T09:00:00Z,No,controller@demoauto.test,Noncompliant,Corporate

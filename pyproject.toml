@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "endpointcheck"
+version = "1.0.0"
+description = "Turn any RMM or MDM device export into one patch, antivirus, encryption and OS-support compliance report."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Michael Riveira" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+endpointcheck = "endpointcheck.cli:main"
+
+[tool.setuptools]
+packages = ["endpointcheck"]
+
+[tool.setuptools.package-data]
+endpointcheck = ["lifecycle.toml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

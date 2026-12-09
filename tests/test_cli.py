@@ -32,3 +32,16 @@ def test_bad_file(tmp_path, capsys):
     bad.write_text("Serial\n1\n")
     assert main([str(bad)]) == 2
     assert "no device name column" in capsys.readouterr().err
+
+
+def test_csv_output_neutralizes_formulas(tmp_path):
+    export = tmp_path / "inj.csv"
+    export.write_text('Device Name,Site,Last User\n"=HYPERLINK(""http://x"")",Store,+cmd\n')
+    main([str(export), "--csv", str(tmp_path / "out.csv"), "--fail-on", "never"])
+    out = (tmp_path / "out.csv").read_text()
+    assert "'=HYPERLINK" in out and ",'+cmd," in out
+
+
+def test_bad_as_of_date(capsys):
+    assert main([SAMPLES[0], "--as-of", "yesterday"]) == 2
+    assert "--as-of expects a date" in capsys.readouterr().err

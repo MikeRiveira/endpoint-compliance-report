@@ -91,3 +91,34 @@ def test_semicolon_csv_and_missing_hostname(tmp_path):
     bad.write_text("Serial,OS\n123,Windows 11\n")
     with pytest.raises(ValueError, match="no device name column"):
         load(bad, NOW)
+
+
+def test_extra_cells_in_a_row_are_ignored(tmp_path):
+    from datetime import datetime, timezone
+    from endpointcheck.loader import load
+    export = tmp_path / "extra.csv"
+    export.write_text("Device Name,Site\nPC1,A,extra\nPC2,B\n")
+    devices, _ = load(export, datetime.now(timezone.utc))
+    assert [d.hostname for d in devices] == ["PC1", "PC2"]
+
+
+def test_json_rows_that_are_not_objects_are_skipped(tmp_path):
+    from datetime import datetime, timezone
+    import pytest
+    from endpointcheck.loader import load
+    export = tmp_path / "mixed.json"
+    export.write_text('[1, {"hostname": "PC1"}]')
+    devices, _ = load(export, datetime.now(timezone.utc))
+    assert [d.hostname for d in devices] == ["PC1"]
+    (tmp_path / "bad.json").write_text("42")
+    with pytest.raises(ValueError):
+        load(tmp_path / "bad.json", datetime.now(timezone.utc))
+
+
+def test_words_starting_with_no_are_not_negative():
+    from endpointcheck.loader import parse_bool
+    assert parse_bool("Normal") is None
+    assert parse_bool("Not encrypted") is False
+    assert parse_bool("Unprotected") is False
+    assert parse_bool("No") is False
+    assert parse_bool("Protection On") is True

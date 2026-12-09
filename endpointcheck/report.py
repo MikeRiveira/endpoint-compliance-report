@@ -62,11 +62,16 @@ def rows(results: list[Result]) -> list[dict]:
     return out
 
 
+def safe_cell(value: str) -> str:
+    """Stop a spreadsheet from running a value from the export as a formula (CSV injection)."""
+    return "'" + value if isinstance(value, str) and value[:1] in ("=", "+", "-", "@", "\t", "\r") else value
+
+
 def to_csv(results: list[Result]) -> str:
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=["hostname", "site", "status", "os", "user", "last_seen", "issues", "source"])
     writer.writeheader()
-    writer.writerows(rows(results))
+    writer.writerows({k: safe_cell(v) for k, v in row.items()} for row in rows(results))
     return buf.getvalue()
 
 

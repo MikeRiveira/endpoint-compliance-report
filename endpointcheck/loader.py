@@ -87,7 +87,7 @@ def parse_bool(value: str) -> bool | None:
         return False
     if text in TRUE_WORDS:
         return True
-    if re.search(r"\b(not|no|un|off|disabled|outdated|out of date|expired|decrypt)", text):
+    if re.search(r"\b(not|no|off|disabled|outdated|out of date|expired)\b|\bun(?!known)[a-z]|decrypt", text):
         return False
     if re.search(r"\b(encrypt|enabled|protected|on\b|up to date|active|running)", text):
         return True
@@ -105,19 +105,23 @@ def read_rows(path: Path) -> list[dict[str, str]]:
         data = json.loads(text)
         if isinstance(data, dict):  # {"devices": [...]} or {"data": [...]}
             data = next((v for v in data.values() if isinstance(v, list)), [])
-        return [{str(k): "" if v is None else str(v) for k, v in row.items()} for row in data]
+        if not isinstance(data, list):
+            raise ValueError(f"{path.name}: expected a list of devices")
+        return [{str(k): "" if v is None else str(v) for k, v in row.items()} for row in data if isinstance(row, dict)]
     sample = text[:4096]
     try:
         dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
     except csv.Error:
         dialect = csv.excel
-    return list(csv.DictReader(io.StringIO(text), dialect=dialect))
+    reader = csv.DictReader(io.StringIO(text), dialect=dialect)
+    # Rows with more cells than the header put the extras under a None key; drop them.
+    return [{k: v for k, v in row.items() if k is not None and isinstance(v, str)} for row in reader]
 
 
 def load(path: Path, now: datetime, overrides: dict[str, str] | None = None) -> tuple[list[Device], dict[str, str]]:
     """Devices from one export, plus the field -> column mapping that was used."""
     rows = read_rows(path)
-    headers = list(rows[0].keys()) if rows else []
+    headers = list(dict.fromkeys(k for row in rows[:1] for k in row))
     mapping = detect(headers, overrides)
     if "hostname" not in mapping:
         raise ValueError(f"{path.name}: no device name column found; use --map hostname=<column>")

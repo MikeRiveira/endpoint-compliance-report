@@ -46,7 +46,11 @@ def main(argv: list[str] | None = None) -> int:
 
     now = datetime.now(timezone.utc)
     if args.as_of:
-        now = datetime.fromisoformat(args.as_of).replace(hour=12, tzinfo=timezone.utc)
+        try:
+            now = datetime.fromisoformat(args.as_of).replace(hour=12, tzinfo=timezone.utc)
+        except ValueError:
+            print(f"error: --as-of expects a date like 2026-11-28, got '{args.as_of}'", file=sys.stderr)
+            return 2
     overrides = parse_map(args.map)
     devices = []
     for path in args.exports:
